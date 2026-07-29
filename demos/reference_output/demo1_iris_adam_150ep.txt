@@ -1,0 +1,53 @@
+==============================================================================
+DEMO 1 -- Two-pass protocol (Algorithm 2) | IRIS | ADAM | 150 epochs
+==============================================================================
+TensorFlow 2.20.0 | Keras 3.15.0 | fractional backend: keras3
+NOTE: the paper's numbers were produced on TensorFlow 2.10.1 / Keras 2.10.0.
+      On this stack the QUALITATIVE findings reproduce (volume compression,
+      accuracy preservation for the adaptive families); the exact values of
+      Tables 3-5 do not, because RNG and reduction order differ.
+
+Dataset IRIS: train (90, 4), val (30, 4), test (30, 4), 3 classes
+Grid: 5 learning rates (Pass 1) + 3x2 = 6 cells (Pass 2)
+
+Paired initialization stored: both arms start from the same weights.
+
+------------------------------------------------------------------------------
+PASS 1 -- baseline learning-rate sweep (selection on validation accuracy)
+------------------------------------------------------------------------------
+learning rate     train acc       val acc
+0.0001              0.5889        0.5333
+0.001               0.8667        0.8667
+0.005               0.9778        0.8667
+0.01                0.9889        0.9000
+0.1                 1.0000        0.9000
+
+  eta* = 0.01  (val acc 0.9000)
+  This eta* is now inherited by the fractional arm; it is NOT re-tuned.
+
+------------------------------------------------------------------------------
+PASS 2 -- fractional (alpha, M) grid at eta* = 0.01
+------------------------------------------------------------------------------
+alpha          M     train acc       val acc
+0.1            2        0.9889        0.9000
+0.1           15        0.9889        0.9000
+0.3            2        0.9889        0.9000
+0.3           15        0.9778        0.8667
+0.7            2        0.9667        0.8667
+0.7           15        0.8889        0.8333
+
+  (alpha*, M*) = (0.1, 2)  (val acc 0.9000)
+
+------------------------------------------------------------------------------
+FINAL -- held-out test evaluated ONCE per arm, after all selection
+------------------------------------------------------------------------------
+arm                               train          val         test        gap       mean vol
+baseline ADAM (eta*)             0.9889       0.9000       0.9000     0.0889      2.224e+00
+fractional (a*=0.1, M*=2)        0.9889       0.9000       0.9000     0.0889      2.047e+00
+
+Volume compression V_base / V_frac = 1.09x  (+0.04 orders of magnitude)
+Optimization gap  +0.0889 -> +0.0889 (delta +0.0000)
+Test accuracy     0.9000 -> 0.9000 (delta +0.0000)
+
+Selection used the validation partition only; the test column above was
+computed after (alpha*, M*) was fixed, which is what Algorithm 2 requires.

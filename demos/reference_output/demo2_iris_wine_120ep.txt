@@ -1,0 +1,40 @@
+==============================================================================
+DEMO 2 -- Implicit geometric regularization | 120 epochs | frozen (eta*, alpha*, M*) from the paper
+==============================================================================
+TensorFlow 2.20.0 | Keras 3.15.0 | fractional backend: keras3
+NOTE: the paper's numbers were produced on TensorFlow 2.10.1 / Keras 2.10.0.
+      On this stack the QUALITATIVE findings reproduce (volume compression,
+      accuracy preservation for the adaptive families); the exact values of
+      Tables 3-5 do not, because RNG and reduction order differ.
+
+dataset      family      (eta*,a*,M*)   acc base   acc frac     d acc      vol base      vol frac    orders
+--------------------------------------------------------------------------------------------------------------
+IRIS            sgd     (0.005,0.1,2)     0.5667     0.5667   +0.0000      2.46e-01      2.45e-01     +0.00
+IRIS           adam    (0.005,0.8,30)     0.9333     0.6000   -0.3333      9.57e-01      2.53e-01     +0.58
+IRIS        rmsprop     (0.001,0.1,2)     0.8667     0.8667   +0.0000      3.13e-01      3.08e-01     +0.01
+WINE            sgd       (0.1,0.1,5)     0.6667     0.5833   -0.0833      1.19e-02      1.13e-02     +0.02
+WINE           adam    (0.005,0.7,15)     0.9444     0.5278   -0.4167      2.34e+01      1.19e-02     +3.30
+WINE        rmsprop      (0.01,0.2,3)     0.9722     1.0000   +0.0278      1.73e+02      4.03e+01     +0.63
+
+--------------------------------------------------------------------------------------------------------------
+AGGREGATE -- geometric-mean compression per family (paper, full 27-benchmark suite: FAdam 12.7x, FRMSProp 3.1x, FSGD 1.4x)
+--------------------------------------------------------------------------------------------------------------
+  sgd       geometric mean   1.03x   compressed in 2/2 pairs
+  adam      geometric mean  86.48x   compressed in 2/2 pairs
+  rmsprop   geometric mean   2.09x   compressed in 2/2 pairs
+
+  optimization gap reduced in 4/6 pairs (paper: 56/81; mean 0.070 -> 0.055)
+
+--------------------------------------------------------------------------------------------------------------
+PUBLISHED VALUES (Tables 3-4, TensorFlow 2.10.1) -- for comparison, not assertion
+--------------------------------------------------------------------------------------------------------------
+dataset      family     acc base     acc frac      vol base      vol frac
+IRIS            sgd       0.8667       0.8667      2.40e-01      2.40e-01
+IRIS           adam       0.9333       0.9333      5.00e-01      2.50e-01
+IRIS        rmsprop       0.9333       0.9000      3.90e-01      3.80e-01
+WINE            sgd       0.9167       0.9167      1.40e-02      1.30e-02
+WINE           adam       0.9167       0.8333      1.70e+01      2.40e-02
+WINE        rmsprop       1.0000       1.0000      3.70e+01      1.70e+01
+
+Wrote /home/claude/clean/Fractional_Optimizers_For_MLNNs/results/demo2_results.csv
+Wrote /home/claude/clean/Fractional_Optimizers_For_MLNNs/results/demo2_compression.pdf

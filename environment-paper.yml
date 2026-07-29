@@ -1,0 +1,71 @@
+# ============================================================================
+#  Development environment used to produce every number reported in the paper
+#
+#    "Fractional-Order Backpropagation as an Implicit Geometric Regularizer
+#     for Morphological-Linear Neural Networks"
+#
+#  TensorFlow 2.10 is the LAST release with native GPU support on Windows.
+#  From 2.11 onward, Windows GPU requires WSL2. That is the reason this
+#  project is pinned here rather than to a newer TensorFlow: the campaign ran
+#  on Windows with a CUDA GPU.
+#
+#  Create the environment:
+#
+#      conda env create -f environment-paper.yml
+#      conda activate Tensorflow_2_10_GPU
+#      python check_environment.py
+#
+#  Use a different name with:   conda env create -f environment-paper.yml -n <name>
+#
+#  CPU-ONLY: delete the cudatoolkit and cudnn lines below. Everything runs,
+#  only slower; the three demos are CPU-friendly by design.
+#
+#  GPU requirements for this stack (fixed by TensorFlow 2.10, do not bump):
+#      CUDA 11.2   cuDNN 8.1   NVIDIA driver >= 461.33
+#  The cudatoolkit/cudnn packages below provide the runtime libraries, so a
+#  system-wide CUDA installation is not required.
+#
+#  With this environment the fractional optimizers dispatch to the TF 2.10
+#  backend, model/fractional/_optimizers_tf210.py, which is the code that
+#  produced Tables 3-5 and Figures 4-11. Verify with:
+#
+#      python -c "from model.fractional.FractionalOptimizers import ACTIVE_BACKEND; print(ACTIVE_BACKEND)"
+#      # expected: tf210
+# ============================================================================
+name: Tensorflow_2_10_GPU
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.9
+  - pip
+  # ---- CUDA runtime for TensorFlow 2.10 GPU (remove both for CPU-only) ----
+  - cudatoolkit=11.2
+  - cudnn=8.1.0
+  # ------------------------------------------------------------------------
+  - pip:
+      - tensorflow==2.10.1
+      - keras==2.10.0
+      - numpy==1.26.0
+      - scipy==1.11.4
+      - scikit-learn==1.3.2
+      - matplotlib==3.8.2
+      - pandas==2.1.4
+      - ucimlrepo==0.0.7
+
+# ---------------------------------------------------------------------------
+# Known friction point
+#
+# TensorFlow 2.10 declares an upper bound on NumPy that predates 1.26. pip
+# installs the versions listed above and prints a dependency-resolver warning;
+# the combination works, and it is the one the reported results were produced
+# with. If your pip refuses outright, either
+#
+#     pip install --no-deps tensorflow==2.10.1   (then install the rest)
+#
+# or relax the pin to numpy==1.23.5, which satisfies TensorFlow's declared
+# bound. Results are unaffected: NumPy is used for data handling and the
+# hyperbox statistics, not for the training arithmetic, which TensorFlow
+# performs in float32.
+# ---------------------------------------------------------------------------

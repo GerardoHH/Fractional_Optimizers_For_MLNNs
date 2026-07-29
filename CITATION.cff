@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: >-
+  Fractional Optimizers for Morphological-Linear Neural Networks
+message: >-
+  If you use this software, please cite both the software record and
+  the associated paper.
+type: software
+authors:
+  - family-names: Hernández-Hernández
+    given-names: Gerardo
+    affiliation: Universidad Autónoma de la Ciudad de México
+    orcid: 'https://orcid.org/0009-0001-2268-1930'
+    email: gerardo.hernandez@uacm.edu.mx
+repository-code: 'https://github.com/GerardoHH/Fractional_Optimizers_For_MLNNs'
+abstract: >-
+  Reference implementation of Fractional SGD, Fractional Adam and
+  Fractional RMSProp for Morphological-Linear Neural Networks, based on
+  the truncated Grünwald-Letnikov operator applied to the temporal
+  sequence of stochastic gradients, together with the two-pass
+  hyperparameter-fair evaluation protocol and three demos that reproduce
+  the paper's main findings.
+keywords:
+  - morphological neural networks
+  - fractional calculus
+  - Grunwald-Letnikov derivative
+  - implicit regularization
+  - hyperbox
+  - stochastic gradient descent
+license: MIT
+version: 1.0.4
+date-released: '2026-07-29'
+preferred-citation:
+  type: article
+  title: >-
+    Fractional-Order Backpropagation as an Implicit Geometric Regularizer
+    for Morphological-Linear Neural Networks
+  authors:
+    - family-names: Hernández-Hernández
+      given-names: Gerardo
+      affiliation: Universidad Autónoma de la Ciudad de México
+      orcid: 'https://orcid.org/0009-0001-2268-1930'
+  year: 2026
+  journal: 'Preprint submitted to Neural Networks'

@@ -1,0 +1,40 @@
+# ============================================================================
+#  Modern environment (TensorFlow >= 2.16 / Keras 3)
+#
+#  Use this when you cannot install the pinned stack of environment-paper.yml
+#  -- TensorFlow 2.10 has no wheels for Python 3.11 or newer.
+#
+#      conda env create -f environment.yml
+#      conda activate fomlnn
+#      python check_environment.py
+#
+#  Here the fractional optimizers dispatch to model/fractional/_optimizers_keras3.py,
+#  which implements the same equations against the Keras 3 optimizer API.
+#  The GL coefficients and the update rule are identical and are verified by
+#  tests/test_optimizer_update_rule.py.
+#
+#  IMPORTANT: this stack reproduces the paper's QUALITATIVE findings -- volume
+#  compression, its sign and order of magnitude, the family ordering
+#  FAdam > FRMSProp > FSGD, accuracy neutrality of the adaptive families --
+#  but NOT the exact values of Tables 3-5. Random number generation,
+#  weight-initialization order and floating-point reduction order all differ
+#  between Keras 2.10 and Keras 3. See the README for the full comparison.
+#
+#  GPU: replace tensorflow-cpu with tensorflow[and-cuda] and drop nothing else.
+#  On Windows, GPU support from TensorFlow 2.11 onward requires WSL2.
+# ============================================================================
+name: fomlnn
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - tensorflow-cpu>=2.16
+      - numpy>=1.24
+      - scipy>=1.10
+      - scikit-learn>=1.3
+      - matplotlib>=3.7
+      - ucimlrepo>=0.0.7

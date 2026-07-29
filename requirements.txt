@@ -1,0 +1,21 @@
+# Minimal runtime requirements (modern stack).
+#
+# Conda users: prefer environment.yml, which pins the Python version too.
+# Run check_environment.py after installing to verify the result.
+#
+# Verified on Python 3.12 with the versions in the right-hand comments.
+# The fractional optimizers select their Keras 3 backend automatically; see
+# model/fractional/FractionalOptimizers.py and model/_compat.py.
+#
+# To reproduce the EXACT numbers of Tables 3-5, use requirements-paper.txt
+# instead: those runs were made on TensorFlow 2.10.1 / Keras 2.10.0.
+
+tensorflow-cpu>=2.16          # verified with 2.20.0 (use `tensorflow` for GPU)
+numpy>=1.24                   # verified with 2.4.4
+scipy>=1.10                   # verified with 1.17.1  (Wilcoxon, gamma)
+scikit-learn>=1.3             # verified with 1.8.0   (datasets, splits, scaling)
+matplotlib>=3.7               # verified with 3.10.8  (figures; optional for demos 1 and 3)
+
+# Optional: only needed for the UCI benchmarks that are not bundled with
+# scikit-learn. The three demos run entirely offline without it.
+# ucimlrepo>=0.0.7
