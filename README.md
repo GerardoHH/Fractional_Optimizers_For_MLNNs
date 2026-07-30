@@ -316,20 +316,9 @@ Please cite both the paper and the archived software record.
 }
 ```
 
-`@software` is a BibLaTeX entry type — it is what Zenodo exports, but classic
-BibTeX styles such as `elsarticle` will silently drop it. If your bibliography
-runs on plain BibTeX, change that first line to `@misc{...}` and add
-`howpublished = {Zenodo}`; every other field carries over unchanged.
 
 The software record is permanently archived at
-<https://doi.org/10.5281/zenodo.21695475>. Note that the BibTeX `doi` field
-above carries the bare identifier by convention: bibliography styles prepend
-the `https://doi.org/` resolver themselves, so the rendered reference links to
-exactly that URL. On acceptance of the paper, add `volume`, `pages` and the
-article DOI to the `@article` entry and drop the `note` field.
-
-`CITATION.cff` carries the same metadata in machine-readable form and is what
-GitHub's *Cite this repository* button reads; keep the two in sync.
+<https://doi.org/10.5281/zenodo.21695475>. 
 
 ## License
 
