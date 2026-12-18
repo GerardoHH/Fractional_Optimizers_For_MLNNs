@@ -8,7 +8,7 @@ under a second and is the fastest way to check that an installation is sane.
 
     (P1) Sign structure.  c_0 = 1 > 0 and c_k < 0 for every k >= 1, with
          c_1 = -alpha exactly. The fractional gradient therefore SUBTRACTS a
-         weighted average of past gradients (Eq. 20) -- the opposite of
+         weighted average of past gradients (Eq. 17) -- the opposite of
          classical momentum.
 
     (P2) Limiting cases.  alpha -> 0+ gives c_0 = 1, c_k -> 0, so every

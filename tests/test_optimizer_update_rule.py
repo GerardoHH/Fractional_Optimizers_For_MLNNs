@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Numerical verification that the shipped optimizers implement Eqs. (16) and (22).
+Numerical verification that the shipped optimizers implement Eqs. (13) and (19).
 
 The test drives a single scalar-valued variable with a KNOWN gradient sequence
 and compares the resulting parameter trajectory against a NumPy reference that
 applies the paper's equations literally:
 
-    g_t^(alpha,M) = sum_{k=0}^{M-1} c_k g_{t-k},   g_k = 0 for k < 0   (Eq. 16)
-    theta_{t+1}   = theta_t - eta * g_t^(alpha,M)                       (Eq. 22)
+    g_t^(alpha,M) = sum_{k=0}^{M-1} c_k g_{t-k},   g_k = 0 for k < 0   (Eq. 13)
+    theta_{t+1}   = theta_t - eta * g_t^(alpha,M)                       (Eq. 19)
 
 Two things are checked, and they are the two that could silently go wrong:
 
@@ -45,7 +45,7 @@ def check(name, cond, detail=""):
 
 
 def reference_trajectory(grads, alpha, M, eta, theta0=0.0):
-    """Eqs. (16) + (22) applied literally, in float64 NumPy."""
+    """Eqs. (13) + (19) applied literally, in float64 NumPy."""
     c = FractionalCalculus.compute_gl_weights(alpha, M).astype(np.float64)
     theta, hist, out = float(theta0), [], []
     for g in grads:

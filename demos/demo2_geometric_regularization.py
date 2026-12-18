@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-DEMO 2 -- Implicit geometric regularization (Sections 5.4-5.6, Tables 3-4, Fig. 5).
+DEMO 2 -- Implicit geometric regularization (Sections 5.4-5.6, Tables 3-4, Fig. 4).
 
 Reproduces the central empirical claim of the paper: at the configurations
 already selected by the two-pass protocol, the fractional variants

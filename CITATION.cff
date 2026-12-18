@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: >-
   Fractional Optimizers for Morphological-Linear Neural Networks
 message: >-
-  If you use this software, please cite both the software record and
+  If you use this software, please cite both the software and
   the associated paper.
 type: software
 authors:
@@ -10,7 +10,7 @@ authors:
     given-names: Gerardo
     affiliation: Universidad Autónoma de la Ciudad de México
     orcid: 'https://orcid.org/0009-0001-2268-1930'
-    email: gerardo.hernandez@uacm.edu.mx
+    email: gerardohernandez.hernandez@gmail.com
 repository-code: 'https://github.com/GerardoHH/Fractional_Optimizers_For_MLNNs'
 abstract: >-
   Reference implementation of Fractional SGD, Fractional Adam and
@@ -27,8 +27,8 @@ keywords:
   - hyperbox
   - stochastic gradient descent
 license: MIT
-version: 1.0.4
-date-released: '2026-07-29'
+version: 1.1.0
+date-released: '2026-12-09'
 preferred-citation:
   type: article
   title: >-
@@ -39,5 +39,17 @@ preferred-citation:
       given-names: Gerardo
       affiliation: Universidad Autónoma de la Ciudad de México
       orcid: 'https://orcid.org/0009-0001-2268-1930'
+    - family-names: Rodríguez-Molina
+      given-names: Alejandro
+      affiliation: Universidad Autónoma de la Ciudad de México
+    - family-names: Zamora
+      given-names: Erik
+      affiliation: Instituto Politécnico Nacional, CIC
+    - family-names: Gómez-Flores
+      given-names: Wilfrido
+      affiliation: Centro de Investigación y de Estudios Avanzados del IPN, Unidad Tamaulipas
+    - family-names: Villarreal-Cervantes
+      given-names: Miguel Gabriel
+      affiliation: Instituto Politécnico Nacional, CIDETEC
   year: 2026
-  journal: 'Preprint submitted to Neural Networks'
+  status: submitted

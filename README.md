@@ -1,10 +1,12 @@
 # Fractional-Order Backpropagation as an Implicit Geometric Regularizer for Morphological-Linear Neural Networks
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GerardoHH/Fractional_Optimizers_For_MLNNs/blob/main/notebooks/01_quickstart_colab.ipynb)
+
 Reference implementation and reproduction package for the paper
 
-> G. Hernández-Hernández, *Fractional-Order Backpropagation as an Implicit
+> G. Hernández-Hernández, A. Rodríguez-Molina, E. Zamora, W. Gómez-Flores,
+> M.G. Villarreal-Cervantes, *Fractional-Order Backpropagation as an Implicit
 > Geometric Regularizer for Morphological-Linear Neural Networks*.
-> Universidad Autónoma de la Ciudad de México.
 
 The paper introduces **Fractional SGD, Fractional Adam and Fractional RMSProp**
 for Morphological-Linear Neural Networks (MLNNs), derived in one framework from
@@ -32,7 +34,7 @@ six orders of magnitude while preserving accuracy for the adaptive families.
 
 ## What reproduces, and on which stack
 
-The numbers in Tables 3–5 and Figures 4–11 were produced on **TensorFlow 2.10.1
+The numbers in Tables 3–5 and Figures 3–12 were produced on **TensorFlow 2.10.1
 / Keras 2.10.0** (`environment-paper.yml`). That stack needs Python 3.9/3.10
 and is increasingly hard to install, so this package also runs on **modern
 TensorFlow (≥ 2.16, Keras 3)** through a second optimizer backend that
@@ -67,9 +69,9 @@ their full documentation, because they are what explains the method:
 
 ```
 tests/test_gl_properties.py            properties (P1)-(P3) of Section 4.2
-tests/test_optimizer_update_rule.py    Eqs. (16) and (22), verified numerically
+tests/test_optimizer_update_rule.py    Eqs. (13) and (19), verified numerically
 demos/demo1_two_pass_protocol.py       Algorithm 2, Section 5.2
-demos/demo2_geometric_regularization.py  Sections 5.4-5.6, Tables 3-4, Fig. 5
+demos/demo2_geometric_regularization.py  Sections 5.4-5.6, Tables 3-4, Fig. 4
 demos/demo3_multiseed_statistics.py    Section 5.10, Table 5
 ```
 
@@ -143,6 +145,27 @@ offline**. The remaining benchmarks are fetched from UCI/OpenML on first use
 
 ---
 
+## Run it in your browser (Google Colab)
+
+Three notebooks reproduce the paper's figures directly in Google Colab — no
+install needed; each one clones this repository and runs on Colab's current
+TensorFlow/Keras 3 stack (the `keras3` backend; see the note above on what
+reproduces exactly on which stack).
+
+| Notebook | Reproduces | ≈ runtime (Colab CPU) |
+|---|---|---|
+| [`01_quickstart_colab.ipynb`](https://colab.research.google.com/github/GerardoHH/Fractional_Optimizers_For_MLNNs/blob/main/notebooks/01_quickstart_colab.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GerardoHH/Fractional_Optimizers_For_MLNNs/blob/main/notebooks/01_quickstart_colab.ipynb) | the GL filter's coefficients and tail-mass law, and the paired baseline-vs-fractional protocol with convergence curves and hyperbox volumes | 10 min |
+| [`02_hyperbox_geometry_colab.ipynb`](https://colab.research.google.com/github/GerardoHH/Fractional_Optimizers_For_MLNNs/blob/main/notebooks/02_hyperbox_geometry_colab.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GerardoHH/Fractional_Optimizers_For_MLNNs/blob/main/notebooks/02_hyperbox_geometry_colab.ipynb) | the hyperbox-evolution showcase (Fig. 5) on a 2-D projection of WDBC, and the volume-compression lollipop across datasets and families | 25–35 min |
+| [`03_paper_figures_colab.ipynb`](https://colab.research.google.com/github/GerardoHH/Fractional_Optimizers_For_MLNNs/blob/main/notebooks/03_paper_figures_colab.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GerardoHH/Fractional_Optimizers_For_MLNNs/blob/main/notebooks/03_paper_figures_colab.ipynb) | $(\alpha, M)$ sensitivity heatmaps, the mechanistic instrumentation figure, the train–validation gap scatter, the critical-difference diagram and the regularizer Pareto frontier | 20–30 min with `QUICK = True` |
+
+The notebooks favour readability and Colab's time budget: theory figures and
+the aggregate diagrams are exact, training-based figures run at the paper's
+protocol on small benchmarks or at a reduced scale clearly marked in each
+section. Everything they do is also available as plain scripts under `demos/`
+and `experiments/`.
+
+---
+
 ## The three demos
 
 ```bash
@@ -176,17 +199,17 @@ $\eta^{\ast}$ and can never win by having a better-tuned step size.
 Options: `--dataset {IRIS,WINE,WDBC,DIGITS}`, `--family {sgd,adam,rmsprop}`,
 `--full` (500 epochs and the complete 10×8 grid).
 
-### `demo2_geometric_regularization.py` — the central claim (§5.4–5.6, Tables 3–4, Fig. 5)
+### `demo2_geometric_regularization.py` — the central claim (§5.4–5.6, Tables 3–4, Fig. 4)
 
 At the $(\eta^{\ast}, \alpha^{\ast}, M^{\ast})$ already selected in the paper, trains each baseline and its
 fractional counterpart from identical weights and reports accuracy, mean finite
 hyperbox volume, compression in orders of magnitude, and the optimization gap.
 Prints the published Tables 3–4 rows underneath for comparison, and aggregates
-the per-family geometric-mean compression that Figure 5 plots.
+the per-family geometric-mean compression that Figure 4 plots.
 
 *Default: IRIS + WINE + WDBC × 3 families, 150 epochs — about 10 minutes.*
 Options: `--datasets`, `--families`, `--full`, `--plot` (writes a lollipop
-figure in the style of Figure 5). Results go to `results/demo2_results.csv`.
+figure in the style of Figure 4). Results go to `results/demo2_results.csv`.
 
 Expect the family ordering of §5.5 — FAdam compresses most, FRMSProp next,
 FSGD least — because the adaptive normalization preserves the directional
@@ -237,6 +260,7 @@ model/
 Datasource/DatasetsLoader.py       27 benchmarks, stratified 60/20/20, train-only scaling
 paper_configs.py                   frozen (η*, α*, M*) + published Tables 3–5 values
 demos/                             the three demos above
+notebooks/                         Colab-ready reproductions of the paper's figures
 experiments/                       full-campaign drivers (see below)
 tests/                             four validation suites; see below
 ```
@@ -245,8 +269,8 @@ tests/                             four validation suites; see below
 
 | File | What it checks |
 |---|---|
-| `test_gl_properties.py` | Properties (P1)–(P3) of Section 4.2, including that the truncated mass matches the closed form of Eq. 21. Pure numerics, no training. |
-| `test_optimizer_update_rule.py` | That the shipped optimizer reproduces Eqs. (16) and (22) literally, against a NumPy reference: warm-up, the $S_M^{(\alpha)}$ scaling of (P3), and that the buffer holds raw rather than filtered gradients. |
+| `test_gl_properties.py` | Properties (P1)–(P3) of Section 4.2, including that the truncated mass matches the closed form of Eq. 18. Pure numerics, no training. |
+| `test_optimizer_update_rule.py` | That the shipped optimizer reproduces Eqs. (13) and (19) literally, against a NumPy reference: warm-up, the $S_M^{(\alpha)}$ scaling of (P3), and that the buffer holds raw rather than filtered gradients. |
 | `validate_fractional_rmsprop.py` | Six checks on `FractionalRMSProp`: argument validation, GL weights, two closed-form update steps, and parity with stock Keras RMSProp at $\alpha=1$, $M=1$. |
 | `validate_adaptive_fractional_sgd.py` | Seven checks on `AdaptiveFractionalSGD`: the $\alpha$ schedules, the callback that drives them during `fit`, and parity with `FractionalSGD` when adaptation is off. |
 
@@ -286,18 +310,19 @@ downloaded on first use and cached.
 
 ## Citation
 
-Please cite both the paper and the archived software record.
+Please cite both the paper and the software.
 
 **Paper**
 
 ```bibtex
 @article{HernandezHernandez2026FractionalMLNN,
-  author  = {Hern{\'a}ndez-Hern{\'a}ndez, Gerardo},
+  author  = {Hern{\'a}ndez-Hern{\'a}ndez, Gerardo and Rodr{\'i}guez-Molina,
+             Alejandro and Zamora, Erik and G{\'o}mez-Flores, Wilfrido and
+             Villarreal-Cervantes, Miguel Gabriel},
   title   = {Fractional-Order Backpropagation as an Implicit Geometric
              Regularizer for Morphological-Linear Neural Networks},
-  journal = {Neural Networks},
   year    = {2026},
-  note    = {Manuscript submitted for publication}
+  note    = {Manuscript under review}
 }
 ```
 
@@ -308,17 +333,12 @@ Please cite both the paper and the archived software record.
   author    = {Hern{\'a}ndez-Hern{\'a}ndez, Gerardo},
   title     = {Fractional Optimizers for Morphological-Linear
                Neural Networks},
-  version   = {1.0.4},
+  version   = {1.1.0},
   year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.21695475},
   url       = {https://github.com/GerardoHH/Fractional_Optimizers_For_MLNNs}
 }
 ```
 
-
-The software record is permanently archived at
-<https://doi.org/10.5281/zenodo.21695475>. 
 
 ## License
 
